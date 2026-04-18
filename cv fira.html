@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV — Shifa | Nongki Yukk</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ===== CV PAGE SPECIFIC STYLES ===== */
+
+    .cv-hero {
+      background: var(--espresso);
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cv-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 80%, rgba(200, 168, 130, 0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(200, 168, 130, 0.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .cv-avatar-ring {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 2px solid rgba(200, 168, 130, 0.4);
+      margin-bottom: 1.5rem;
+      position: relative;
+      transition: 0,3s;
+    }
+
+    .cv-avatar-ring:hover {
+     transform: scale(1.05);
+     box-shadow: 0 0 15px rgba(156, 114, 72, 0.4);
+    }
+
+    .cv-avatar {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--brown-mid);
+      display: block;
+    }
+
+    .cv-avatar-placeholder {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brown-mid), var(--brown-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .cv-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .cv-hero .subtitle {
+      font-size: 0.95rem;
+      color: var(--brown-light);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 300;
+      margin-bottom: 1.75rem;
+    }
+
+    .cv-contact-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .cv-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      border: 1px solid rgba(200, 168, 130, 0.3);
+      color: var(--brown-light);
+      background: rgba(200, 168, 130, 0.08);
+      font-weight: 400;
+    }
+
+    /* ===== CV BODY ===== */
+    .cv-body {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 3.5rem 2rem 6rem;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .cv-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .cv-section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .cv-section-card:nth-child(2) { animation-delay: 0.1s; }
+    .cv-section-card:nth-child(3) { animation-delay: 0.2s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .cv-section-title {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brown-mid);
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cv-section-title::before {
+      content: '';
+      display: block;
+      width: 3px;
+      height: 12px;
+      background: var(--brown-mid);
+      border-radius: 2px;
+    }
+
+    /* BIODATA TABLE */
+    .bio-table {
+      width: 100%;
+      font-size: 0.88rem;
+      border-collapse: collapse;
+    }
+
+    .bio-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bio-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .bio-table td {
+      padding: 0.55rem 0;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .bio-table td:first-child {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      width: 36%;
+      padding-right: 0.5rem;
+    }
+
+    .bio-table td:last-child {
+      color: var(--text-body);
+      font-weight: 400;
+    }
+
+    /* SKILL TAGS */
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .skill-tag {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 100px;
+      background: var(--cream-dark);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* HOBBIES */
+    .hobby-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .hobby-list li {
+      font-size: 0.88rem;
+      color: var(--text-body);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .hobby-list li::before {
+      content: '';
+      display: block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--brown-light);
+      flex-shrink: 0;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .cv-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .cv-main-section {
+      animation: fadeUp 0.5s ease both;
+      margin-bottom: 40px;
+    }
+
+    .cv-main-section:nth-child(1) { animation-delay: 0.15s; }
+    .cv-main-section:nth-child(2) { animation-delay: 0.25s; }
+    .cv-main-section:nth-child(3) { animation-delay: 0.35s; }
+
+    /* ===== TIMELINE (RIWAYAT PENDIDIKAN) ===== */
+    .timeline {
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 2rem;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -1.5rem;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--brown-mid);
+      border: 2px solid var(--cream);
+      box-shadow: 0 0 0 2px var(--brown-light);
+      transform: translateX(-4px);
+    }
+
+    .timeline-year {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brown-mid);
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-school {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--espresso);
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-detail {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .timeline-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      background: var(--cream-dark);
+      border: 1px solid var(--border);
+      color: var(--brown-mid);
+      margin-top: 0.4rem;
+    }
+
+/* TAB BUTTON */
+.doc-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  padding: 8px 16px;
+  border: none;
+  background: var(--cream-dark);
+  cursor: pointer;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+.tab-btn.active {
+  background: var(--brown-dark);
+  color: white;
+}
+
+/* CONTENT */
+.doc-content {
+  display: none;
+}
+
+.doc-content.active {
+  display: block;
+}
+
+    /* ===== DOKUMENTASI GALLERY ===== */
+    .doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  column-gap: 12px;
+}
+
+    .doc-item {
+      width: 100%;
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 1 /1 ;
+      background-size: cover;
+      cursor: pointer;
+      background-position: center;
+    }
+
+    .doc-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .doc-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .doc-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(44, 26, 14, 0);
+      transition: background 0.3s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 0.6rem;
+    }
+
+    .doc-item:hover .doc-item-overlay {
+      background: rgba(44, 26, 14, 0.45);
+    }
+
+    .doc-caption {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0);
+      font-weight: 500;
+      transition: color 0.3s ease;
+      line-height: 1.3;
+    }
+
+    .doc-item:hover .doc-caption {
+      color: rgba(255, 248, 240, 0.95);
+    }
+
+    /* Placeholder doc cards */
+    .doc-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: var(--brown-light);
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 0.5rem;
+    }
+
+    .doc-placeholder-icon {
+      font-size: 1.4rem;
+      opacity: 0.5;
+    }
+
+    /* ===== AUDIO IN CARD ===== */
+.card-audio {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--cream-dark);
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border);
+}
+
+.card-audio .audio-label {
+  flex-shrink: 0;
+}
+
+.card-audio audio {
+  flex: 1;
+  max-width: 100%;
+}
+
+    /* ===== ABOUT / DESKRIPSI DIRI ===== */
+    .about-text {
+      font-size: 0.97rem;
+      color: var(--text-muted);
+      line-height: 1.9;
+      padding: 1.25rem 1.5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--brown-mid);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 680px) {
+      .cv-body {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 2rem 1rem 4rem;
+      }
+      .doc-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .cv-contact-pills {
+        gap: 0.4rem;
+      }
+    }
+  </style>
+</head>
+<script>
+function openTab(tabId) {
+  let contents = document.querySelectorAll('.doc-content');
+  let buttons = document.querySelectorAll('.tab-btn');
+
+  contents.forEach(c => c.classList.remove('active'));
+  buttons.forEach(b => b.classList.remove('active'));
+
+  document.getElementById(tabId).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+<body>
+
+   <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">Nongki<span>Yukk</span></a>
+    <ul class="navbar-nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Nongki yuk.html">Tempat</a></li>
+      <li><a href="cv fira.html">CV</a></li>
+      <li><a href="kontak.html">Contact Person</a></li>
+      
+    </ul>
+  </nav>
+
+  <!-- CV HERO -->
+  <section class="cv-hero">
+  <div class="cv-avatar-ring">
+    <img src="asset photo/diriku (6).jpeg" alt="Foto Profil" class="cv-avatar">
+  </div>
+
+  <h1>Shipirr🦭</h1>
+  <p class="subtitle">Mahasiswa Penyuka Kucing & Coffe Latte &mdash; Samarinda</p>
+
+  <div class="cv-contact-pills">
+    <span class="cv-pill">📍 Jln. H.A.M.Ripaddin</span>
+    <span class="cv-pill">✉️ Shipiraaa@email.com</span>
+    <span class="cv-pill">📱 Instagram: @12.mghfiraaa</span>
+  </div>
+</section>
+
+  <!-- CV BODY -->
+  <div class="cv-body">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="cv-sidebar">
+
+      <!-- BIODATA -->
+      <div class="cv-section-card">
+        <div class="cv-section-title">Biodata</div>
+        <table class="bio-table">
+          <tr>
+            <td>Nama</td>
+            <td>Maghfira</td>
+          </tr>
+          <tr>
+            <td>TTL</td>
+            <td>Sungai Danau, 01-Februari-2006</td>
+          </tr>
+          <tr>
+            <td>Jenis Kelamin</td>
+            <td>Perempuan</td>
+          </tr>
+          <tr>
+            <td>Agama</td>
+            <td>Islam</td>
+          </tr>
+          <tr>
+            <td>Kewarganegaraan</td>
+            <td>Indonesia</td>
+          </tr>
+          <tr>
+            <td>Alamat</td>
+            <td>Samarinda, Kalimantan Timur</td>
+          </tr>
+          <tr>
+            <td>Email</td>
+            <td>Shipiraaa@gmail.com</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- KEAHLIAN -->
+      <div class="cv-section-card">
+        <div class="cv-section-title">Keahlian</div>
+        <div class="skill-tags">
+          <span class="skill-tag">HTML & CSS dasar</span>
+          <span class="skill-tag">Excel Office</span>
+          <span class="skill-tag">Menjahit</span>
+          <span class="skill-tag">Menyapa kucing dijalan</span>
+          
+          
+        </div>
+      </div>
+
+      <!-- MINAT & HOBI -->
+      <div class="cv-section-card">
+        <div class="cv-section-title">Minat &amp; Hobi</div>
+        <ul class="hobby-list">
+          <li>Nongkrong dan kulineran</li>
+          <li>Mencoba resep baru diinternet</li>
+          <li>Membaca komik manhwa</li>
+          <li>Mendengarkan musik</li>
+          <li>Memotret hal random</li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="cv-main">
+
+      <!-- TENTANG SAYA -->
+      <section class="cv-main-section">
+        <div class="cv-section-title">Tentang Saya</div>
+        <p class="about-text">
+          Haloo, saya Fira a.k.a Shipirr, aku adalah seorang mahasiswa yang hidupnya selalu menyapa kucing random dijalanan. Aku juga suka nongki ke tempat-tempat
+          estetik tapi juga tenang itulah sebabnya aku suka dengan suasana caffe di kota Samarinda. Saat ini kesibukanku hanyalah kuliah-oraganisasi-bergaul-tidur.
+          Nggak ada yang menarik makanya hidup ku hanya dipenuhi hal-hal yang ku suka kaya musik, kucing, komik, makanan, dan sesuatu yang lucu & estetik.
+        </p>
+      </section>
+
+      <!-- RIWAYAT PENDIDIKAN -->
+      <section class="cv-main-section">
+        <div class="cv-section-title">Riwayat Pendidikan</div>
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2012 — 2018</div>
+            <div class="timeline-school">SDN 3 Sungai Danau</div>
+            <div class="timeline-detail">Sungai Danau, Kalimantan Selatan</div>
+            <span class="timeline-badge">Lulus</span>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2018 — 2021</div>
+            <div class="timeline-school">MTsN 3 Tanah Bumbu</div>
+            <div class="timeline-detail">Sungai Danau, Kalimantan Selatan</div>
+            <span class="timeline-badge">Lulus</span>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2021 — 2024</div>
+            <div class="timeline-school">SMK TI LABBAIKA SAMARINDA</div>
+            <div class="timeline-detail">Samarinda, Kalimantan Timur</div>
+            <span class="timeline-badge">Lulus</span>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2024 — Sekarang</div>
+            <div class="timeline-school">KULIAH</div>
+            <div class="timeline-detail">Universitas Mulawarman Fakultas Keguruan dan Ilmu Pendidikan, Jurusan Pendidkan Komputer-S1, Samarinda, Kalimantan Timur</div>
+            <span class="timeline-badge">Sedang Berjalan</span>
+          </div>
+
+        </div>
+      </section>
+    
+      <section class="cv-main-section">
+  <div class="cv-section-title">Dokumentasi</div>
+  
+  <!-- Audio Player -->
+    <div class="audio-wrapper">
+      <span class="audio-label">♫ Vibe musik</span>
+      <audio controls>
+        <source src="asset picture coffe shop/Paw's Letter - can i get a hi (Official Video) (1).mp3" type="audio/mpeg">
+        Browser kamu tidak mendukung audio.
+      </audio>
+    </div>
+
+  <!-- TAB BUTTON -->
+  <div class="doc-tabs">
+    <button class="tab-btn active" onclick="openTab('Myself')">Myself</button>
+    <button class="tab-btn" onclick="openTab('Family')">Family</button>
+    <button class="tab-btn " onclick="openTab('Friends')">Friends</button>
+    <button class="tab-btn " onclick="openTab('Random pict')">Random pict</button>
+    <button class="tab-btn " onclick="openTab('The Cat')">The Cat</button>
+  </div>
+
+ <div class="doc-content active" id="Myself">
+  <div class="doc-grid">
+
+    <div class="doc-item">
+      <img src="asset photo/diriku (8).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/diriku (2).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/diriku (6).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/diriku (11).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/diriku (3).jpeg">
+    </div>
+
+     <div class="doc-item">
+      <img src="asset photo/diriku (9).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/diriku (10).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/diriku (5).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/diriku difotoin.jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/diriku hbd.jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/diriku (13).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/diriku (12).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/diriku (14).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/diriku.jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/diriku (4).jpeg">
+    </div>
+
+    
+  </div>
+</div>
+
+  <!-- TAB 2 -->
+<div class="doc-content" id="Family">
+  <div class="doc-grid">
+
+    <div class="doc-item">
+      <img src="asset photo/family (3).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/family.jpeg">
+    </div>
+
+     <div class="doc-item">
+      <img src="asset photo/family (2).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/familiy.jpeg">
+    </div>
+  </div>
+</div>
+
+  <!-- TAB 3 -->
+  <div class="doc-content" id="Friends">
+    <div class="doc-grid">
+      <div class="doc-item">
+        <img src="asset photo/fteman sekolah.jpeg">
+      </div>
+
+     <div class="doc-item">
+      <img src="asset photo/momen (2).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/teman kuliah.jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/teman sekolah (9).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/teman kuliah (6).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/teman sekolah (10).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/teman kuliah (18).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/teman kuliah (12).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/teman kuliah (11).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/teman kuliah (13).jpeg">
+    </div>
+
+     <div class="doc-item">
+      <img src="asset photo/teman sekolah (8).jpeg">
+    </div>
+
+     <div class="doc-item">
+      <img src="asset photo/teman sekolah (3).jpeg">
+    </div>
+
+     <div class="doc-item">
+      <img src="asset photo/teman sekolah.jpeg">
+    </div>
+
+     <div class="doc-item">
+      <img src="asset photo/teman sekolah (6).jpeg">
+    </div>
+
+     <div class="doc-item">
+      <img src="asset photo/teman kuliah (10).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/teman sekolah (5).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/teman kuliah (16).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/teman kuliah (7).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/teman kuliah (15).jpeg">
+    </div>
+    </div>
+  </div>
+
+  <!-- TAB 4 -->
+<div class="doc-content" id="Random pict">
+  <div class="doc-grid">
+
+    <div class="doc-item">
+      <img src="asset photo/pict random (1).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/pict random (10).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/pict random (12).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/pict random (15).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/pict random (5).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/pict random (17).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/pict random (11).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/pict random (3).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/pict random (21).jpeg">
+    </div>
+
+     <div class="doc-item">
+      <img src="asset photo/pict random (2).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/pict random (4).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/pict random (16).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/pict random (8).jpeg">
+    </div>
+  </div>
+</div>
+
+ <!-- TAB 5 -->
+<div class="doc-content" id="The Cat">
+  <div class="doc-grid">
+
+    <div class="doc-item">
+      <img src="asset photo/my cat.jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/my cat (2).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/my cat (10).jpeg">
+    </div>
+
+     <div class="doc-item">
+      <img src="asset photo/my cat (11).jpeg">
+    </div>
+
+     <div class="doc-item">
+      <img src="asset photo/my cat (9).jpeg">
+    </div>
+
+     <div class="doc-item">
+      <img src="asset photo/kucingku.jpeg">
+    </div>
+
+     <div class="doc-item">
+      <img src="asset photo/my cat (6).jpeg">
+    </div>
+
+     <div class="doc-item">
+      <img src="asset photo/my cat (3).jpeg">
+    </div>
+
+     <div class="doc-item">
+      <img src="asset photo/my cat (7).jpeg">
+    </div>
+  
+    <div class="doc-item">
+      <img src="asset photo/my cat (4).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/my cat (5).jpeg">
+    </div>
+
+    <div class="doc-item">
+      <img src="asset photo/my cat (8).jpeg">
+    </div>
+  </div>
+</div>
+
+    </main>
+  </div>
+  
+  <!-- FOOTER -->
+  <footer>
+    <p>Dibuat dengan ☕ oleh <strong>Shifa</strong> &mdash; 2026</p>
+  </footer>
+
+</body>
+</html>
